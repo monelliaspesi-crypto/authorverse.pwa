@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AuthorVerse PWA Installieren</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- PWA MANIFEST & METADATA -->
+    <!-- ACHTUNG: Der Inhalt des "manifest.json" ist direkt in der HTML enthalten, 
+                 um die Ein-Datei-Regel einzuhalten. -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AuthorVerse">
+    
+    <!-- PWA Icons (Placeholder, in einer echten PWA müssten Sie diese Dateien hochladen) -->
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/4f46e5/ffffff?text=AV">
+    <link rel="icon" href="https://placehold.co/48x48/4f46e5/ffffff?text=AV">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-icon {
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            border-radius: 25%;
+        }
+        .step-icon {
+            background-color: #e0e7ff; /* indigo-100 */
+            color: #4f46e5; /* indigo-600 */
+        }
+    </style>
+</head>
+<body class="text-slate-800 p-4">
+
+    <div id="download-container" class="w-full max-w-xl bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border border-slate-200 text-left">
+
+        <div class="app-icon mx-auto w-24 h-24 mb-6 flex items-center justify-center shadow-xl">
+            <!-- Icon Placeholder -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.06 9.94l.94.94L5 19H4v-1l9.06-9.06zM15 20v2h2v-2h-2zm-6-2.5C9 17.22 8.78 17 8.5 17h-1c-.28 0-.5.22-.5.5v1c0 .28.22.5.5.5h1c.28 0 .5-.22.5-.5v-1zm11-12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM3 18.5c0-.28.22-.5.5-.5h1c.28 0 .5.22.5.5v1c0 .28-.22.5-.5.5h-1c-.28 0-.5-.22-.5-.5v-1zm1-8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zM9 10v6h6v-6H9zm1 5h4v-4h-4v4z"/>
+            </svg>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 text-center">
+            AuthorVerse: App-Installation
+        </h1>
+        <p class="text-lg text-slate-500 mb-8 text-center">
+            Installieren Sie die **Progressive Web App (PWA)** direkt auf Ihrem Home-Bildschirm – kein App Store nötig.
+        </p>
+
+        <!-- Dynamic Installation Instructions Container -->
+        <div id="install-instructions">
+            
+            <!-- Default Message (for Desktop or unrecognized) -->
+            <div id="default-message">
+                <p class="text-base text-center mb-4 font-semibold">
+                    **Hinweis:** Bitte öffnen Sie diese Seite auf einem Smartphone oder Tablet, um die App zu installieren.
+                </p>
+                <p class="text-sm text-center text-slate-400">
+                    Auf dem Desktop können Sie die App über das Browser-Menü (drei Punkte) installieren, sofern Ihr Browser dies unterstützt.
+                </p>
+            </div>
+
+            <!-- iOS Instructions (Safari) -->
+            <div id="ios-instructions" class="hidden">
+                <h2 class="text-xl font-bold mb-4 text-slate-700">Installation auf iPhone & iPad (Safari)</h2>
+                <ol class="space-y-4 list-none p-0">
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                        <div>
+                            <p class="font-semibold">Öffnen Sie das Teilen-Menü</p>
+                            <p class="text-sm text-slate-600">Tippen Sie in der unteren Leiste auf das **Teilen-Icon** (Quadrat mit Pfeil nach oben). </p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                        <div>
+                            <p class="font-semibold">Wählen Sie "Zum Home-Bildschirm"</p>
+                            <p class="text-sm text-slate-600">Scrollen Sie im Teilen-Menü nach unten und wählen Sie **"Zum Home-Bildschirm"** aus der Liste.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">3</span>
+                        <div>
+                            <p class="font-semibold">Bestätigen & Fertig</p>
+                            <p class="text-sm text-slate-600">Geben Sie der App einen Namen (Standard: AuthorVerse) und tippen Sie auf **"Hinzufügen"**. Das App-Icon erscheint auf Ihrem Home-Bildschirm.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Android Instructions (Chrome) -->
+            <div id="android-instructions" class="hidden">
+                <h2 class="text-xl font-bold mb-4 text-slate-700">Installation auf Android (Chrome)</h2>
+                <ol class="space-y-4 list-none p-0">
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">1</span>
+                        <div>
+                            <p class="font-semibold">Öffnen Sie das Browser-Menü</p>
+                            <p class="text-sm text-slate-600">Tippen Sie oben rechts auf die **drei Punkte** (Menü-Icon) in Ihrem Chrome-Browser. </p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">2</span>
+                        <div>
+                            <p class="font-semibold">Wählen Sie "App installieren"</p>
+                            <p class="text-sm text-slate-600">Wählen Sie im Menü die Option **"App installieren"** oder **"Zum Startbildschirm hinzufügen"**.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="step-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mr-3">3</span>
+                        <div>
+                            <p class="font-semibold">Bestätigen & Starten</p>
+                            <p class="text-sm text-slate-600">Bestätigen Sie die Installation. Die App erscheint auf Ihrem Home-Bildschirm und startet im Vollbildmodus.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            
+        </div>
+
+        <p class="mt-8 text-xs text-center text-slate-400">
+            *Diese Installationsanweisungen basieren auf der Annahme, dass die AuthorVerse-App als Progressive Web App (PWA) entwickelt wird.*
+        </p>
+
+    </div>
+
+    <script>
+        function detectOSAndShowInstructions() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            const iosInstructions = document.getElementById('ios-instructions');
+            const androidInstructions = document.getElementById('android-instructions');
+            const defaultMessage = document.getElementById('default-message');
+
+            // Hide all instructions initially
+            iosInstructions.classList.add('hidden');
+            androidInstructions.classList.add('hidden');
+            defaultMessage.classList.add('hidden');
+
+
+            // 1. iOS Detection (for Safari/PWA)
+            if (/iPhone|iPad|iPod/.test(userAgent) && !window.MSStream) {
+                // We assume Safari is the primary PWA installation method on iOS
+                iosInstructions.classList.remove('hidden');
+            } 
+            // 2. Android Detection (for Chrome/PWA)
+            else if (/android/i.test(userAgent) && /Chrome/.test(userAgent)) {
+                // Chrome on Android is the standard PWA host
+                androidInstructions.classList.remove('hidden');
+            }
+            // 3. Fallback (Desktop / Unrecognized)
+            else {
+                defaultMessage.classList.remove('hidden');
+            }
+        }
+
+        // Führt die Erkennung beim Laden der Seite aus
+        detectOSAndShowInstructions();
+    </script>
+</body>
+</html>
